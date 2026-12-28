@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" fill="none">
+  <circle cx="26" cy="26" r="25" fill="#165b42"/>
+  <clipPath id="land"><circle cx="26" cy="26" r="21"/></clipPath>
+  <g clip-path="url(#land)">
+    <circle cx="26" cy="17" r="8.5" fill="#ffba45"/>
+    <path d="M0 21Q37 18 51 52H0Z" fill="#95ca76"/>
+    <path d="M52 20Q23 25 12 52H52Z" fill="#458f5e"/>
+    <path d="M0 21Q18 20 29 29M0 29Q13 28 22 34M0 36Q7 35 16 41M12 51Q26 23 56 20M24 51Q32 33 54 30M36 51Q42 41 53 40" stroke="#fffde9" stroke-width="2.8"/>
+  </g>
+</svg>

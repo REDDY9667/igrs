@@ -1,6 +1,7 @@
 import { StrictMode, useEffect, useState, useRef } from 'react'
 import { createRoot } from 'react-dom/client'
 import { useTranslation } from 'react-i18next'
+import { Help } from './Help'
 import { GuidePage } from './GuidePage'
 import { ec, land, copy } from './guides'
 import { ArrowRight, ShieldCheck, FileSearch, MapPinned, Files } from 'lucide-react'
@@ -18,6 +19,7 @@ function Header() {
         <img width="46" height="46" src="./fields.svg" alt="" />
         {t('brand')}
       </a>
+      <Help />
       <div className="language" role="group" aria-label={t('language')}>
         {(['te', 'en'] as const).map((lang) => (
           <button key={lang} lang={lang} aria-pressed={i18n.language === lang}

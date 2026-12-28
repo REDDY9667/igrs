@@ -4,6 +4,10 @@ import { initReactI18next } from 'react-i18next'
 const en = {
   brand: 'Bhoomi Mitra',
   language: 'Language',
+  help: 'Help',
+  close: 'Close',
+  contact: 'Official helplines',
+  bhu: 'Bhu Bharati',
   title: 'Your land records,',
   secondLine: 'made simple.',
   intro: 'Step-by-step help with land and property services in Telangana.',
@@ -24,6 +28,10 @@ const en = {
 const te: typeof en = {
   brand: 'భూమి మిత్ర',
   language: 'భాష',
+  help: 'సహాయం',
+  close: 'మూసివేయండి',
+  contact: 'ప్రభుత్వ హెల్ప్‌లైన్లు',
+  bhu: 'భూ భారతి',
   title: 'మీ భూమి వివరాలు',
   secondLine: 'సులభంగా తెలుసుకోండి',
   intro: 'తెలంగాణలో భూమి, ఆస్తి సేవలను ఎలా పొందాలో ఒక్కో దశలో తెలుసుకోండి.',

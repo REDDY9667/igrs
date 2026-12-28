@@ -13,7 +13,7 @@ test('use the EC checklist in two languages and revisit it', async ({ page }) =>
   const destination = page.getByRole('link', { name: /Open IGRS/ })
   await expect(destination).toHaveAttribute('href', 'https://registration.telangana.gov.in/EncumbranceSearch.htm')
   await expect(destination).toHaveAttribute('target', '_blank')
-  await expect(page.getByText(/CAPTCHA/)).toBeVisible()
+  await expect(page.getByRole('main').getByText(/CAPTCHA/)).toBeVisible()
   await page.getByRole('link', { name: 'Back to checklist' }).click()
   await expect(documentNumber).toBeChecked()
   await expect(page.getByRole('checkbox').nth(1)).not.toBeChecked()

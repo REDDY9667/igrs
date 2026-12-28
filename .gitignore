@@ -1,0 +1,18 @@
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+*.local
+*.pem
+*.key
+.DS_Store
+
+# Dependencies, builds and test artifacts
+node_modules/
+.pnpm-store/
+dist/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+*.log

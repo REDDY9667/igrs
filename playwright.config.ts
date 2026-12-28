@@ -5,7 +5,7 @@ export default defineConfig({
   testDir: './tests',
   use: {
     baseURL,
-    screenshot: { mode: "on", fullPage: true },
+    screenshot: { mode: 'on', fullPage: true },
     channel: process.env.USE_CHROME ? 'chrome' : undefined,
   },
   projects: [
@@ -13,7 +13,8 @@ export default defineConfig({
     { name: 'desktop', use: { viewport: { width: 1366, height: 900 } } },
   ],
   webServer: {
-    command: 'pnpm dev --host 127.0.0.1 --port 5181 --strictPort',
+    command: (process.env.TEST_PREVIEW ? 'pnpm preview' : 'pnpm dev') +
+      ' --host 127.0.0.1 --port 5181 --strictPort',
     url: baseURL,
   },
 })

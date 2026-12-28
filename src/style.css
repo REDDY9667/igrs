@@ -18,7 +18,7 @@ a { color: inherit; text-decoration: none }
 button { color: inherit; cursor: pointer; font: inherit; background: none; border: 0 }
 svg { flex-shrink: 0 }
 :focus-visible { outline: 3px solid #216aba; outline-offset: 4px }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+main:focus { outline: none }
 .container { width: min(90%, 1180px); margin-inline: auto }
 
 header, .brand, .language, .primary, footer { display: flex; align-items: center }

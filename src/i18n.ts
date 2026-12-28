@@ -9,6 +9,14 @@ const en = {
   intro: 'Step-by-step help with land and property services in Telangana.',
   start: 'Start EC search',
   newTab: 'Opens in a new tab',
+  home: 'Home',
+  back: 'Back to checklist',
+  first: 'Step 1 of 2',
+  second: 'Step 2 of 2',
+  hint: 'Tick each item as you find it, or skip ahead. No need to enter your details here.',
+  next: 'Show portal steps',
+  onPortal: 'What to do on the government site',
+  call: 'Official helpline',
   independent: 'An independent guide to Telangana government services.',
 }
 
@@ -20,6 +28,14 @@ const te: typeof en = {
   intro: 'తెలంగాణలో భూమి, ఆస్తి సేవలను ఎలా పొందాలో ఒక్కో దశలో తెలుసుకోండి.',
   start: 'ఈసీ (EC) వెతకండి',
   newTab: 'కొత్త ట్యాబ్‌లో తెరుచుకుంటుంది',
+  home: 'మొదటి పేజీ',
+  back: 'జాబితాకు తిరిగి వెళ్లండి',
+  first: 'మొదటి దశ (1/2)',
+  second: 'రెండో దశ (2/2)',
+  hint: 'వివరాలు దొరికినప్పుడు టిక్ పెట్టండి లేదా నేరుగా ముందుకు వెళ్లండి. మీ వివరాలు ఇక్కడ నమోదు చేయాల్సిన అవసరం లేదు.',
+  next: 'తర్వాతి దశ చూడండి',
+  onPortal: 'ప్రభుత్వ వెబ్‌సైట్‌లో ఏం చేయాలి?',
+  call: 'ప్రభుత్వ హెల్ప్‌లైన్',
   independent: 'తెలంగాణ ప్రభుత్వ సేవలకు స్వతంత్ర మార్గదర్శి.',
 }
 

@@ -52,6 +52,49 @@ h1:lang(te) { font-size: clamp(2.1rem, 3.45vw, 3.2rem); line-height: 1.36; lette
 .primary:hover { background: var(--ink) }
 footer { margin-top: 42px; border-top: 1px solid var(--border); padding: 24px 0 38px; gap: 9px; font-size: .95rem; color: var(--muted) }
 
+.services { margin-top: 40px }
+.services h2 { font-size: 1.65rem; margin-bottom: 18px; letter-spacing: -.02em }
+.services h2:lang(te) { letter-spacing: normal }
+.options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px }
+.service {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto 1fr;
+  padding: clamp(20px, 2vw, 28px);
+  gap: 20px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: white;
+  box-shadow: 0 3px 6px #163c3105;
+}
+.service:hover { border-color: var(--green); box-shadow: 0 5px 20px #163c310d }
+.symbol {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  background: #e0f3e8;
+  color: var(--green);
+  border-radius: 16px;
+}
+.land .symbol { color: #97510c; background: #fef0d8 }
+.copy .symbol { color: #325da2; background: #e8f0fd }
+.service div { grid-column: 1 / -1 }
+.service h3 { font-size: clamp(1.13rem, 1.55vw, 1.33rem); line-height: 1.4; margin-bottom: 7px }
+.service p { font-size: 1.025rem; color: var(--muted) }
+.arrow { grid-area: 1 / 2; align-self: center; color: var(--green) }
+@media (prefers-reduced-motion: no-preference) {
+  .arrow { transition: transform .18s }
+  .service:hover .arrow { transform: translateX(4px) }
+}
+
+@media (max-width: 960px) {
+  .options { grid-template-columns: 1fr; gap: 14px }
+  .service { grid-template: auto / auto 1fr auto; align-items: center; gap: 16px }
+  .service div { grid-column: 2 }
+  .arrow { grid-area: 1 / 3 }
+}
+
 @media (max-width: 920px) {
   .hero { background-position: 60% center; background-image: linear-gradient(90deg, var(--sun), #fff4dde8 37%, transparent 76%), url('/telangana.webp') }
   .hero p { max-width: 50% }
@@ -78,4 +121,15 @@ footer { margin-top: 42px; border-top: 1px solid var(--border); padding: 24px 0 
   .language button { padding-inline: 7px }
   .brand { font-size: 1rem }
   .hero { padding-inline: 17px }
+}
+@media (max-width: 700px) {
+  .services { margin-top: 26px }
+  .services h2 { font-size: 1.3rem; margin-bottom: 12px }
+  .service { padding: 17px 14px; border-radius: 16px; gap: 12px }
+  .service h3 { font-size: 1.09rem; margin-bottom: 4px }
+  .service p { font-size: .96rem }
+  .symbol { width: 42px; height: 42px; border-radius: 13px; align-self: start }
+  .symbol svg { width: 23px }
+  footer { margin-top: 22px; align-items: flex-start }
+  footer svg { margin-top: 2px }
 }

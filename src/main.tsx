@@ -2,8 +2,8 @@ import { StrictMode, useEffect, useState, useRef } from 'react'
 import { createRoot } from 'react-dom/client'
 import { useTranslation } from 'react-i18next'
 import { GuidePage } from './GuidePage'
-import { ec } from './guides'
-import { ArrowRight, ShieldCheck } from 'lucide-react'
+import { ec, land, copy } from './guides'
+import { ArrowRight, ShieldCheck, FileSearch, MapPinned, Files } from 'lucide-react'
 import '@fontsource-variable/dm-sans'
 import '@fontsource-variable/lora'
 import '@fontsource-variable/noto-sans-telugu'
@@ -30,9 +30,49 @@ function Header() {
   )
 }
 
+const services = [
+  { route: 'ec', guide: ec, Icon: FileSearch },
+  { route: 'land', guide: land, Icon: MapPinned },
+  { route: 'copy', guide: copy, Icon: Files },
+]
+
+function Home() {
+  const { t, i18n } = useTranslation()
+  return (
+    <>
+      <section className="hero">
+        <h1>{t('title')}<br />{t('secondLine')}</h1>
+        <p>{t('intro')}</p>
+        <a href="#ec" className="primary">
+          {t('start')} <ArrowRight size={21} aria-hidden="true" />
+        </a>
+      </section>
+      <section className="services" aria-labelledby="service-title">
+        <h2 id="service-title">{t('services')}</h2>
+        <div className="options">
+          {services.map(({ route, guide, Icon }) => {
+            const text = i18n.language === 'en' ? guide.en : guide.te
+            return (
+              <a className={'service ' + route} key={route} href={'#' + route}>
+                <span className="symbol"><Icon aria-hidden="true" size={28} strokeWidth={1.8} /></span>
+                <div>
+                  <h3>{text.name}</h3>
+                  <p>{text.description}</p>
+                </div>
+                <ArrowRight className="arrow" aria-hidden="true" size={22} />
+              </a>
+            )
+          })}
+        </div>
+      </section>
+    </>
+  )
+}
+
 function App() {
   const { t } = useTranslation()
   const [hash, setHash] = useState(window.location.hash)
+  const service = services.find(({ route }) => hash === '#' + route || hash === '#' + route + '/portal')
   const main = useRef<HTMLElement>(null)
   useEffect(() => {
     function navigate() {
@@ -48,17 +88,10 @@ function App() {
     <>
       <Header />
       <main className="container" ref={main} tabIndex={-1}>
-        {hash === '#ec' || hash === '#ec/portal' ? (
-          <GuidePage route="ec" guide={ec} onPortalStep={hash === '#ec/portal'} />
-        ) : (
-          <section className="hero">
-            <h1>{t('title')}<br />{t('secondLine')}</h1>
-            <p>{t('intro')}</p>
-            <a href="#ec" className="primary">
-              {t('start')} <ArrowRight size={21} aria-hidden="true" />
-            </a>
-          </section>
-        )}
+        {service ? (
+          <GuidePage key={service.route} route={service.route} guide={service.guide}
+            onPortalStep={hash.endsWith('/portal')} />
+        ) : <Home />}
       </main>
       <footer className="container">
         <ShieldCheck size={20} aria-hidden="true" />{t('independent')}

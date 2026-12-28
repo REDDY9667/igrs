@@ -1,0 +1,39 @@
+.help, .dialog-head, .dialog-head button, dialog summary, dialog a, dialog span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.help { font-weight: 650; padding: 0; min-height: 44px; justify-content: center }
+.help:hover { text-decoration: underline }
+dialog {
+  width: min(540px, 92vw);
+  max-height: 88dvh;
+  border: none;
+  padding: 20px clamp(18px, 4vw, 32px) 28px;
+  border-radius: 22px;
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+dialog::backdrop { background: #112e24a6 }
+.dialog-head, dialog summary, dialog a { justify-content: space-between }
+.dialog-head { margin-bottom: 12px }
+.dialog-head button { justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: #eaf0ea }
+dialog details { border-top: 1px solid var(--border) }
+dialog summary { padding: 16px 0; cursor: pointer; font-weight: 650 }
+dialog summary::-webkit-details-marker { display: none }
+dialog details[open] svg { transform: rotate(180deg) }
+dialog p { padding: 0 0 20px; color: var(--muted) }
+dialog h3 { font-size: 1.08rem; margin: 18px 0 6px }
+dialog a { min-height: 44px; flex-wrap: wrap; gap: 0 8px; padding: 8px 0 }
+dialog span { font-weight: 700; color: var(--green) }
+dialog a:hover span { text-decoration: underline }
+@media (max-width: 540px) {
+  .help { min-width: 40px }
+  .help span { display: none }
+}
+@media (max-width: 359px) {
+  header.container { flex-wrap: wrap; padding: 12px 0 }
+  .brand { flex: 1 }
+  .language { width: 100% }
+  .language button { flex: 1 }
+}

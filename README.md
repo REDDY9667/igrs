@@ -22,7 +22,7 @@ pnpm build
 pnpm preview
 ```
 
-If Google Chrome is installed, you can skip the browser download and run `USE_CHROME=1 pnpm test`. The tests use a separate local server. Check both languages, a phone and a desktop window, and keyboard navigation. Review the production preview before publishing.
+If Google Chrome is installed, you can skip the browser download and run `USE_CHROME=1 pnpm test`. The tests use a separate local server. Check both languages, a phone and a desktop window, and keyboard navigation. After building, use `TEST_PREVIEW=1 pnpm test` to run the same checks on the production preview. Combine this with `USE_CHROME=1` when using the installed Chrome browser.
 
 ## Publish
 
@@ -30,4 +30,4 @@ After review and merge, build a clean checkout of `main` with the locked depende
 
 ## Sources
 
-Use [Telangana Registration & Stamps](https://registration.telangana.gov.in/) for EC and certified copy services and [Bhu Bharati](https://bhubharati.telangana.gov.in/login) for land information. Recheck the entry pages and help numbers when editing instructions.
+Use [Telangana Registration & Stamps](https://registration.telangana.gov.in/) for EC and certified copy services and [Bhu Bharati](https://bhubharati.telangana.gov.in/login) for land information. The [Telangana government FAQ](https://mgov.telangana.gov.in/faqnew.html) describes the identifying details used for EC searches. Recheck the entry pages and help numbers when editing instructions.

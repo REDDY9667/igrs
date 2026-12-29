@@ -13,6 +13,10 @@ pnpm dev
 
 Open the local URL printed by Vite. No API keys or database are required.
 
+## Try the EC search locally
+
+The optional [EC integration guide](docs/ec-retrieval.md) explains how to run a read-only search with fictional entries in Telugu and English. The default site still opens the IGRS guide. Live access requires provider approval and a server integration. See the [access request template](docs/ec-access-request.md).
+
 ## Test and build
 
 ```sh

@@ -13,6 +13,16 @@ pnpm dev
 
 Open the local URL printed by Vite. No API keys or database are required.
 
+## Read a saved EC
+
+Choose **Read EC PDF** on the homepage or EC guide, or open `#ec/import`. Select **Try an example** to read a fictional [practice PDF](public/ec-example.pdf). To review a personal statement, save it from IGRS and choose the file on your device. Compare the displayed details with every page of the original.
+
+The reader runs PDF.js locally and loads the browser code and worker from this site. It never sends the selected file, its name or its text to an API. Clear the view with **Clear PDF** or leave the reader. Language selection is the only preference stored by the app.
+
+Use an unlocked, text-based PDF with an English EC heading on the first page. Limits are 10 MB and 50 pages. The reader groups recognizable six-column tables by page. Page text remains available when the layout varies or rows span pages. Scans need a text version. Empty or incomplete extraction says nothing about the property. The reader does not authenticate a document or query government records.
+
+Use fictional files for development and screenshots. The import tests cover local file selection, privacy, keyboard navigation, layout changes, incomplete pages, invalid files and clearing results.
+
 ## Try the EC search locally
 
 The optional [EC integration guide](docs/ec-retrieval.md) explains how to run a read-only search with fictional entries in Telugu and English. The default site still opens the IGRS guide. Live access requires provider approval and a server integration. See the [access request template](docs/ec-access-request.md).

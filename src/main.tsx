@@ -1,6 +1,7 @@
 import { StrictMode, useEffect, useState, useRef } from 'react'
 import { createRoot } from 'react-dom/client'
 import { useTranslation } from 'react-i18next'
+import { EcLookup } from './ec/EcLookup'
 import { Help } from './Help'
 import { GuidePage } from './GuidePage'
 import { ec, land, copy } from './guides'
@@ -32,6 +33,7 @@ function Header() {
   )
 }
 
+const ecLink = import.meta.env.VITE_EC_LOOKUP === '1' ? '#ec/lookup' : '#ec'
 const services = [
   { route: 'ec', guide: ec, Icon: FileSearch },
   { route: 'land', guide: land, Icon: MapPinned },
@@ -45,7 +47,7 @@ function Home() {
       <section className="hero">
         <h1>{t('title')}<br />{t('secondLine')}</h1>
         <p>{t('intro')}</p>
-        <a href="#ec" className="primary">
+        <a href={ecLink} className="primary">
           {t('start')} <ArrowRight size={21} aria-hidden="true" />
         </a>
       </section>
@@ -55,7 +57,7 @@ function Home() {
           {services.map(({ route, guide, Icon }) => {
             const text = i18n.language === 'en' ? guide.en : guide.te
             return (
-              <a className={'service ' + route} key={route} href={'#' + route}>
+              <a className={'service ' + route} key={route} href={route === 'ec' ? ecLink : '#' + route}>
                 <span className="symbol"><Icon aria-hidden="true" size={28} strokeWidth={1.8} /></span>
                 <div>
                   <h3>{text.name}</h3>
@@ -90,7 +92,7 @@ function App() {
     <>
       <Header />
       <main className="container" ref={main} tabIndex={-1}>
-        {service ? (
+        {hash === '#ec/lookup' ? <EcLookup /> : service ? (
           <GuidePage key={service.route} route={service.route} guide={service.guide}
             onPortalStep={hash.endsWith('/portal')} />
         ) : <Home />}

@@ -9,13 +9,13 @@ const questions = {
     ['ఈసీ (EC)లో ఏముంటుంది?', 'మీరు ఎంచుకున్న కాలంలో ఆస్తిపై నమోదైన లావాదేవీలు కనిపిస్తాయి. Sale అంటే అమ్మకం. Mortgage అంటే తనఖా. పత్రం తేదీ, ఆస్తి వివరాలు, పేర్లు సరిపోల్చండి.'],
     ['IGRSలో లాగిన్ అవ్వలేకపోతున్నారా?', 'కొత్త ఖాతా కోసం Register ఎంచుకోండి. పాస్‌వర్డ్ మర్చిపోతే Forgot Password ఎంచుకోండి. CAPTCHA స్పష్టంగా కనిపించకపోతే దాని పక్కన ఉన్న రిఫ్రెష్ గుర్తు నొక్కండి.'],
     ['ఈసీలో ఫలితాలు రాలేదా?', 'డాక్యుమెంట్ నంబర్, సంవత్సరం, కార్యాలయం, వెతికిన తేదీలు సరిచూసుకోండి. ఏమీ కనిపించకపోయినా అప్పులు లేవని అనుకోకండి. సబ్ రిజిస్ట్రార్ కార్యాలయాన్ని సంప్రదించండి.'],
-    ['నా వివరాలు ఎక్కడ ఇవ్వాలి?', 'భూమి మిత్ర ఒక స్వతంత్ర మార్గదర్శి. మీరు ఎంచుకున్న భాష మాత్రమే ఈ పరికరంలో గుర్తుంచుకుంటుంది. ప్రభుత్వ వెబ్‌సైట్‌లోనే మీ వివరాలు ఇవ్వండి. OTP, పాస్‌వర్డ్ ఎవరికీ చెప్పకండి.'],
+    ['నా వివరాలు ఎక్కడ ఇవ్వాలి?', 'భూమి మిత్ర ఒక స్వతంత్ర మార్గదర్శి. మీరు ఎంచుకున్న భాష మాత్రమే ఈ పరికరంలో గుర్తుంచుకుంటుంది. ప్రభుత్వ వెబ్‌సైట్‌లోనే లాగిన్ అవ్వండి. OTP, పాస్‌వర్డ్ ఎవరికీ చెప్పకండి.'],
   ],
   en: [
     ['What does an EC show?', 'An EC lists registered transactions found for the period you searched. “Sale” records a sale. “Mortgage” records the property being used as security for a loan. Check the property details, names and date for each entry.'],
     ['Having trouble signing in to IGRS?', 'For a new account, select Register. If you forgot your password, use Forgot Password. If the CAPTCHA is hard to read, try the refresh icon beside it.'],
     ['Why is my EC search empty?', 'Recheck your document number, year, registration office and date range. An empty search alone cannot rule out debts. Contact the Sub-Registrar Office to check for missing entries.'],
-    ['Where do I enter my details?', 'Bhoomi Mitra is an independent guide. It remembers only your language on this device. Enter your details on the official website. Keep passwords and one-time codes to yourself.'],
+    ['Where do I enter my details?', 'Bhoomi Mitra is an independent guide. It remembers only your language on this device. Use the official website for sign-in. Keep passwords and one-time codes to yourself.'],
   ],
 }
 

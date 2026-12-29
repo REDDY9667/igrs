@@ -1,11 +1,12 @@
 import { StrictMode, useEffect, useState, useRef } from 'react'
 import { createRoot } from 'react-dom/client'
 import { useTranslation } from 'react-i18next'
+import { EcImport } from './ec/EcImport'
 import { EcLookup } from './ec/EcLookup'
 import { Help } from './Help'
 import { GuidePage } from './GuidePage'
 import { ec, land, copy } from './guides'
-import { ArrowRight, ShieldCheck, FileSearch, MapPinned, Files } from 'lucide-react'
+import { ArrowRight, ShieldCheck, FileSearch, MapPinned, Files, FileText } from 'lucide-react'
 import '@fontsource-variable/dm-sans'
 import '@fontsource-variable/lora'
 import '@fontsource-variable/noto-sans-telugu'
@@ -47,9 +48,12 @@ function Home() {
       <section className="hero">
         <h1>{t('title')}<br />{t('secondLine')}</h1>
         <p>{t('intro')}</p>
-        <a href={ecLink} className="primary">
-          {t('start')} <ArrowRight size={21} aria-hidden="true" />
-        </a>
+        <div className="hero-actions">
+          <a href={ecLink} className="primary">
+            {t('start')} <ArrowRight size={21} aria-hidden="true" />
+          </a>
+          <a className="read-link" href="#ec/import"><FileText size={19} aria-hidden="true" />{t('readPdf')}</a>
+        </div>
       </section>
       <section className="services" aria-labelledby="service-title">
         <h2 id="service-title">{t('services')}</h2>
@@ -92,7 +96,7 @@ function App() {
     <>
       <Header />
       <main className="container" ref={main} tabIndex={-1}>
-        {hash === '#ec/lookup' ? <EcLookup /> : service ? (
+        {hash === '#ec/import' ? <EcImport /> : hash === '#ec/lookup' ? <EcLookup /> : service ? (
           <GuidePage key={service.route} route={service.route} guide={service.guide}
             onPortalStep={hash.endsWith('/portal')} />
         ) : <Home />}

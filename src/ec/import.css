@@ -1,0 +1,71 @@
+.reader { overflow-wrap: anywhere }
+.reader-bar, .reader-actions, .totals, .reader-links, .privacy, .record h3, .reader summary {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.reader-bar, .reader summary { justify-content: space-between }
+.reader h1:focus { outline: none }
+.drop-zone {
+  margin: 26px 0 18px;
+  padding: 38px 20px 30px;
+  border: 2px dashed #91b6a3;
+  background: white;
+  border-radius: 22px;
+  text-align: center;
+}
+.drop-zone.dragging { background: #e0f3e8; border-color: var(--green) }
+.drop-zone.dragging > * { pointer-events: none }
+.paper-icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 70px;
+  border-radius: 9px;
+  background: #e0f3e8;
+  box-shadow: 0 0 0 3px white, 8px 5px 0 3px #ffdf9a;
+  transform: rotate(-7deg);
+  margin: 0 auto 26px;
+  color: var(--green);
+}
+.drop-zone h2 { font-size: 1.38rem; margin: 0 0 6px }
+.drop-zone h2 span + span { display: none }
+.reader-actions, .reader-links { flex-wrap: wrap; justify-content: center; column-gap: 22px; margin-top: 22px }
+.reader-actions .primary { gap: 10px }
+.reader .notice { margin: 14px 0 }
+.privacy { justify-content: center; color: var(--muted); font-size: .96rem }
+.reader-links { border-top: 1px solid var(--border); padding-top: 15px; row-gap: 2px }
+.sample-label { color: var(--green); font-weight: 700; margin: 12px 0 8px }
+.totals { margin: 20px 0; flex-wrap: wrap; gap: 10px 28px }
+.totals strong { margin-left: 6px; color: var(--green); font-size: 1.16rem }
+.sheet { margin: 22px 0 }
+.sheet h2 { font-size: 1rem; display: flex; align-items: center; gap: 14px; color: var(--muted) }
+.sheet h2::after { content: ''; height: 1px; background: var(--border); flex: 1 }
+.record { border: 1px solid var(--border); background: white; border-radius: 18px; margin: 14px 0 }
+.record h3 { border-radius: 18px 18px 0 0; background: #e6f3e9; padding: 14px 22px; color: var(--green) }
+.record dl { margin: 2px 22px; font-variant-numeric: tabular-nums }
+.record dl div { display: grid; grid-template-columns: 38% 1fr; gap: 20px; padding: 12px 0 }
+.record dl div + div { border-top: 1px solid var(--border) }
+.record dt { color: var(--muted) }
+.record dd, .sheet details p { white-space: pre-wrap; margin: 0 }
+.record dd { font-weight: 600 }
+.reader summary { cursor: pointer; color: var(--green); min-height: 46px; font-weight: 650 }
+.reader summary::-webkit-details-marker { display: none }
+.reader details[open] svg { transform: rotate(180deg) }
+.sheet details p { border-inline-start: 3px solid var(--green); padding: 4px 14px; line-height: 1.75 }
+@media (max-width: 600px), (pointer: coarse) {
+  .drop-zone h2 span:first-child { display: none }
+  .drop-zone h2 span + span { display: inline }
+}
+@media (max-width: 600px) {
+  .drop-zone { margin-top: 20px; padding: 28px 16px 12px }
+  .drop-zone h2 { font-size: 1.12rem }
+  .drop-zone .hint { font-size: .95rem }
+  .reader-actions .primary, .reader-links span { width: 100%; text-align: center }
+  .reader-actions { gap: 6px }
+  .privacy { align-items: flex-start }
+  .privacy svg { margin-top: 3px }
+  .record dl div { grid-template-columns: 1fr; gap: 3px }
+  .record dl { margin-inline: 16px }
+  .record h3 { padding-inline: 16px }
+}

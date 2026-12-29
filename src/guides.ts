@@ -38,7 +38,7 @@ export const ec: Guide = {
     steps: [
       ['Sign in to IGRS', 'Choose your user type. Enter your mobile number or email, password and the CAPTCHA on the official page. New users can choose Register.'],
       ['Search by document', 'In Encumbrance Search (EC), enter the document number and registration year separately. Choose the SRO on your deed.'],
-      ['Check the property and dates', 'Match the village, plot or survey number with your deed. Check the search period before viewing or saving the statement.'],
+      ['Check the property and dates', 'Match the village, plot or survey number with your deed. Check the search period. Save the statement as a PDF, then return here to read it.'],
     ],
     caution: 'No matches? Recheck the office, number, year and date range. Ask the SRO to verify missing entries before drawing conclusions about ownership or debts.',
     open: 'Open IGRS for EC search',
@@ -57,7 +57,7 @@ export const ec: Guide = {
     steps: [
       ['IGRSలో లాగిన్ అవ్వండి', 'ప్రభుత్వ వెబ్‌సైట్‌లో User Type ఎంచుకోండి. మొబైల్ నంబర్ లేదా ఈమెయిల్, పాస్‌వర్డ్, చిత్రంలోని అక్షరాలు (CAPTCHA) నమోదు చేయండి. కొత్తవారైతే Register ఎంచుకోండి.'],
       ['డాక్యుమెంట్ నంబర్‌తో వెతకండి', 'Encumbrance Search (EC)లో డాక్యుమెంట్ నంబర్, రిజిస్ట్రేషన్ సంవత్సరం విడిగా నమోదు చేయండి. పత్రంలో ఉన్న SRO ఎంచుకోండి.'],
-      ['ఆస్తి వివరాలు, తేదీలు సరిచూసుకోండి', 'గ్రామం, ప్లాట్ లేదా సర్వే నంబర్ మీ పత్రంతో సరిపోల్చండి. ఈసీ చూసే ముందు లేదా సేవ్ చేసే ముందు తేదీలు సరిచూసుకోండి.'],
+      ['ఆస్తి వివరాలు, తేదీలు సరిచూసుకోండి', 'గ్రామం, ప్లాట్ లేదా సర్వే నంబర్ మీ పత్రంతో సరిపోల్చండి. తేదీలు సరిచూడండి. ఈసీని PDFగా సేవ్ చేసి, చదవడానికి ఇక్కడికి తిరిగి రండి.'],
     ],
     caution: 'ఫలితాలు రాలేదా? కార్యాలయం, నంబర్, సంవత్సరం, తేదీలు మళ్లీ చూడండి. యాజమాన్యం లేదా అప్పుల గురించి నిర్ణయం తీసుకునే ముందు SROలో వివరాలు నిర్ధారించుకోండి.',
     open: 'ఈసీ కోసం IGRS తెరవండి',

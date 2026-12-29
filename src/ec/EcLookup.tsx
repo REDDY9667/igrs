@@ -116,6 +116,7 @@ export function EcLookup() {
           </button>
         </form>
       )}
+      <div className="guide-import"><a className="read-link" href="#ec/import">{t('readPdf')}</a></div>
       <a className="back manual" href="#ec">{words.guide}<ArrowRight size={18} aria-hidden="true" /></a>
     </article>
   )

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowLeft, ArrowRight, ChevronDown, ExternalLink, Phone } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ChevronDown, ExternalLink, FileText, Phone } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import type { Guide } from './guides'
 import './guide.css'
@@ -62,6 +62,10 @@ export function GuidePage({ guide, route, onPortalStep }: Props) {
           </>
         )}
       </section>
+      {route === 'ec' && <div className="guide-import">
+        <span>{t('saved')}</span>
+        <a href="#ec/import" className="read-link"><FileText size={19} aria-hidden="true" />{t('readPdf')}</a>
+      </div>}
       <p className="helpline">
         {t('call')} <a href={'tel:' + guide.phone.replaceAll(' ', '')}>
           <Phone size={17} aria-hidden="true" />{guide.phone}

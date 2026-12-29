@@ -16,3 +16,9 @@ test-results/
 playwright-report/
 *.tsbuildinfo
 *.log
+
+# Local Python API and private EC test material
+.venv/
+__pycache__/
+*.pyc
+.ec-private/

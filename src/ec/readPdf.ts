@@ -34,7 +34,7 @@ export async function readPdf(file: Blob, signal: AbortSignal): Promise<Report |
         characters += text.length
         if (characters > 500_000 || runs.length >= 20_000) return 'limit'
         const [x, y] = viewport.convertToViewportPoint(item.transform[4], item.transform[5])
-        runs.push({ x: x!, y: y!, height: Math.max(item.height, 1), text })
+        runs.push({ x: x!, y: y!, height: Math.max(item.height, 1), width: item.width, text })
       }
       pages.push(readSheet(runs))
       page.cleanup()

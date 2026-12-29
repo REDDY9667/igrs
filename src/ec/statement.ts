@@ -1,5 +1,5 @@
 // PDF text runs are positioned separately, often in column order.
-export type Run = { x: number, y: number, height: number, text: string }
+export type Run = { x: number, y: number, height: number, width: number, text: string }
 type Line = { y: number, runs: Run[] }
 export type Row = { reference: string, document: string, property: string, dates: string, deed: string, parties: string }
 export type Sheet = { text: string, entries: Row[], skipped: boolean }
@@ -11,7 +11,18 @@ function linesOf(runs: Run[]) {
     if (line && run.y - line.y <= run.height * 0.32) line.runs.push(run)
     else lines.push({ y: run.y, runs: [run] })
   }
-  for (const line of lines) line.runs.sort((a, b) => a.x - b.x)
+  for (const line of lines) {
+    // Browser-printed PDFs can split a word at a ligature, e.g. Certi / fi / cate.
+    const words: Run[] = []
+    for (const run of line.runs.sort((a, b) => a.x - b.x)) {
+      const prev = words.at(-1)
+      if (prev && Math.abs(run.x - (prev.x + prev.width)) < run.height * 0.12) {
+        prev.text += run.text
+        prev.width = run.x + run.width - prev.x
+      } else words.push({ ...run })
+    }
+    line.runs = words
+  }
   return lines
 }
 
